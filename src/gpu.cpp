@@ -59,6 +59,7 @@ GPUS::GPUS(const overlay_params* early_params) {
         std::string device_address = get_pci_device_address(path);  // Store the result
         const char* pci_dev = device_address.c_str();
 
+        if (!params->pci_mask.empty() && pci_dev == params->pci_mask) continue;
         uint32_t vendor_id = 0;
         uint32_t device_id = 0;
 
